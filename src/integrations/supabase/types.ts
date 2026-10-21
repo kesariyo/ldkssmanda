@@ -14,16 +14,420 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      barang: {
+        Row: {
+          harga: number
+          id: string
+          nama: string
+          satuan: string
+          urutan: number
+        }
+        Insert: {
+          harga: number
+          id: string
+          nama: string
+          satuan: string
+          urutan: number
+        }
+        Update: {
+          harga?: number
+          id?: string
+          nama?: string
+          satuan?: string
+          urutan?: number
+        }
+        Relationships: []
+      }
+      kelompok: {
+        Row: {
+          id: string
+          nama: string
+          qr_token: string
+          saldo_awal: number
+          urutan: number
+        }
+        Insert: {
+          id: string
+          nama: string
+          qr_token?: string
+          saldo_awal?: number
+          urutan: number
+        }
+        Update: {
+          id?: string
+          nama?: string
+          qr_token?: string
+          saldo_awal?: number
+          urutan?: number
+        }
+        Relationships: []
+      }
+      panitia: {
+        Row: {
+          created_at: string
+          id: string
+          is_admin: boolean
+          must_change_password: boolean
+          nama: string
+          no: number
+          user_id: string | null
+          username: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          is_admin?: boolean
+          must_change_password?: boolean
+          nama: string
+          no: number
+          user_id?: string | null
+          username: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          is_admin?: boolean
+          must_change_password?: boolean
+          nama?: string
+          no?: number
+          user_id?: string | null
+          username?: string
+        }
+        Relationships: []
+      }
+      penilaian_individu: {
+        Row: {
+          aspek: string
+          hari: number
+          id: string
+          nilai: number
+          penilai_id: string
+          peserta_id: string
+          updated_at: string
+        }
+        Insert: {
+          aspek: string
+          hari: number
+          id?: string
+          nilai: number
+          penilai_id: string
+          peserta_id: string
+          updated_at?: string
+        }
+        Update: {
+          aspek?: string
+          hari?: number
+          id?: string
+          nilai?: number
+          penilai_id?: string
+          peserta_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "penilaian_individu_penilai_id_fkey"
+            columns: ["penilai_id"]
+            isOneToOne: false
+            referencedRelation: "panitia"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "penilaian_individu_peserta_id_fkey"
+            columns: ["peserta_id"]
+            isOneToOne: false
+            referencedRelation: "peserta"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      penilaian_kelompok: {
+        Row: {
+          aspek: string
+          id: string
+          kelompok_id: string
+          nilai: number
+          penilai_id: string
+          updated_at: string
+        }
+        Insert: {
+          aspek: string
+          id?: string
+          kelompok_id: string
+          nilai: number
+          penilai_id: string
+          updated_at?: string
+        }
+        Update: {
+          aspek?: string
+          id?: string
+          kelompok_id?: string
+          nilai?: number
+          penilai_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "penilaian_kelompok_kelompok_id_fkey"
+            columns: ["kelompok_id"]
+            isOneToOne: false
+            referencedRelation: "kelompok"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "penilaian_kelompok_kelompok_id_fkey"
+            columns: ["kelompok_id"]
+            isOneToOne: false
+            referencedRelation: "kelompok_saldo"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "penilaian_kelompok_penilai_id_fkey"
+            columns: ["penilai_id"]
+            isOneToOne: false
+            referencedRelation: "panitia"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      peserta: {
+        Row: {
+          id: string
+          kelas: string
+          kelompok_id: string
+          nama: string
+          no: number
+          sekbid: number
+        }
+        Insert: {
+          id?: string
+          kelas: string
+          kelompok_id: string
+          nama: string
+          no: number
+          sekbid: number
+        }
+        Update: {
+          id?: string
+          kelas?: string
+          kelompok_id?: string
+          nama?: string
+          no?: number
+          sekbid?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "peserta_kelompok_id_fkey"
+            columns: ["kelompok_id"]
+            isOneToOne: false
+            referencedRelation: "kelompok"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "peserta_kelompok_id_fkey"
+            columns: ["kelompok_id"]
+            isOneToOne: false
+            referencedRelation: "kelompok_saldo"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      transaksi: {
+        Row: {
+          created_at: string
+          dibatalkan: boolean
+          dibuat_oleh: string | null
+          id: string
+          jenis: string
+          jumlah: number
+          kelompok_id: string
+          keterangan: string | null
+          peserta_id: string | null
+          ref_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          dibatalkan?: boolean
+          dibuat_oleh?: string | null
+          id?: string
+          jenis: string
+          jumlah: number
+          kelompok_id: string
+          keterangan?: string | null
+          peserta_id?: string | null
+          ref_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          dibatalkan?: boolean
+          dibuat_oleh?: string | null
+          id?: string
+          jenis?: string
+          jumlah?: number
+          kelompok_id?: string
+          keterangan?: string | null
+          peserta_id?: string | null
+          ref_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "transaksi_dibuat_oleh_fkey"
+            columns: ["dibuat_oleh"]
+            isOneToOne: false
+            referencedRelation: "panitia"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "transaksi_kelompok_id_fkey"
+            columns: ["kelompok_id"]
+            isOneToOne: false
+            referencedRelation: "kelompok"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "transaksi_kelompok_id_fkey"
+            columns: ["kelompok_id"]
+            isOneToOne: false
+            referencedRelation: "kelompok_saldo"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "transaksi_peserta_id_fkey"
+            columns: ["peserta_id"]
+            isOneToOne: false
+            referencedRelation: "peserta"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "transaksi_ref_id_fkey"
+            columns: ["ref_id"]
+            isOneToOne: false
+            referencedRelation: "transaksi"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      transaksi_item: {
+        Row: {
+          barang_id: string
+          harga: number
+          id: string
+          nama_barang: string
+          qty: number
+          subtotal: number
+          transaksi_id: string
+        }
+        Insert: {
+          barang_id: string
+          harga: number
+          id?: string
+          nama_barang: string
+          qty: number
+          subtotal: number
+          transaksi_id: string
+        }
+        Update: {
+          barang_id?: string
+          harga?: number
+          id?: string
+          nama_barang?: string
+          qty?: number
+          subtotal?: number
+          transaksi_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "transaksi_item_barang_id_fkey"
+            columns: ["barang_id"]
+            isOneToOne: false
+            referencedRelation: "barang"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "transaksi_item_transaksi_id_fkey"
+            columns: ["transaksi_id"]
+            isOneToOne: false
+            referencedRelation: "transaksi"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
-      [_ in never]: never
+      kelompok_saldo: {
+        Row: {
+          id: string | null
+          nama: string | null
+          saldo: number | null
+          saldo_awal: number | null
+          urutan: number | null
+        }
+        Insert: {
+          id?: string | null
+          nama?: string | null
+          saldo?: never
+          saldo_awal?: number | null
+          urutan?: number | null
+        }
+        Update: {
+          id?: string | null
+          nama?: string | null
+          saldo?: never
+          saldo_awal?: number | null
+          urutan?: number | null
+        }
+        Relationships: []
+      }
     }
     Functions: {
-      [_ in never]: never
+      _saldo: { Args: { _kelompok_id: string }; Returns: number }
+      batalkan_transaksi: {
+        Args: { p_alasan: string; p_id: string }
+        Returns: string
+      }
+      beri_reward: {
+        Args: {
+          p_jenis: string
+          p_kelompok_id: string
+          p_keterangan: string
+          p_peserta_id: string
+        }
+        Returns: string
+      }
+      buat_belanja: {
+        Args: { p_items: Json; p_kelompok_id: string }
+        Returns: string
+      }
+      clear_must_change_password: { Args: never; Returns: undefined }
+      current_panitia_id: { Args: never; Returns: string }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
+      is_panitia: { Args: { _user_id: string }; Returns: boolean }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +554,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin"],
+    },
   },
 } as const

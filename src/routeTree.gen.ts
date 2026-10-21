@@ -13,7 +13,10 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AktivasiRouteImport } from './routes/aktivasi'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as AuthenticatedAkunRouteImport } from './routes/_authenticated/akun'
 import { Route as AuthenticatedBelanjaRouteImport } from './routes/_authenticated/belanja'
+import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedGantiPasswordRouteImport } from './routes/_authenticated/ganti-password'
 import { Route as AuthenticatedKelompokRouteImport } from './routes/_authenticated/kelompok'
 import { Route as AuthenticatedLeaderboardRouteImport } from './routes/_authenticated/leaderboard'
 import { Route as AuthenticatedPenilaianRouteImport } from './routes/_authenticated/penilaian'
@@ -40,11 +43,27 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAkunRoute = AuthenticatedAkunRouteImport.update({
+  id: '/akun',
+  path: '/akun',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedBelanjaRoute = AuthenticatedBelanjaRouteImport.update({
   id: '/belanja',
   path: '/belanja',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedGantiPasswordRoute =
+  AuthenticatedGantiPasswordRouteImport.update({
+    id: '/ganti-password',
+    path: '/ganti-password',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedKelompokRoute = AuthenticatedKelompokRouteImport.update({
   id: '/kelompok',
   path: '/kelompok',
@@ -82,7 +101,10 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/aktivasi': typeof AktivasiRoute
   '/auth': typeof AuthRoute
+  '/akun': typeof AuthenticatedAkunRoute
   '/belanja': typeof AuthenticatedBelanjaRoute
+  '/dashboard': typeof AuthenticatedDashboardRoute
+  '/ganti-password': typeof AuthenticatedGantiPasswordRoute
   '/kelompok': typeof AuthenticatedKelompokRoute
   '/leaderboard': typeof AuthenticatedLeaderboardRoute
   '/penilaian': typeof AuthenticatedPenilaianRoute
@@ -94,7 +116,10 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/aktivasi': typeof AktivasiRoute
   '/auth': typeof AuthRoute
+  '/akun': typeof AuthenticatedAkunRoute
   '/belanja': typeof AuthenticatedBelanjaRoute
+  '/dashboard': typeof AuthenticatedDashboardRoute
+  '/ganti-password': typeof AuthenticatedGantiPasswordRoute
   '/kelompok': typeof AuthenticatedKelompokRoute
   '/leaderboard': typeof AuthenticatedLeaderboardRoute
   '/penilaian': typeof AuthenticatedPenilaianRoute
@@ -108,7 +133,10 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/aktivasi': typeof AktivasiRoute
   '/auth': typeof AuthRoute
+  '/_authenticated/akun': typeof AuthenticatedAkunRoute
   '/_authenticated/belanja': typeof AuthenticatedBelanjaRoute
+  '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/_authenticated/ganti-password': typeof AuthenticatedGantiPasswordRoute
   '/_authenticated/kelompok': typeof AuthenticatedKelompokRoute
   '/_authenticated/leaderboard': typeof AuthenticatedLeaderboardRoute
   '/_authenticated/penilaian': typeof AuthenticatedPenilaianRoute
@@ -122,7 +150,10 @@ export interface FileRouteTypes {
     | '/'
     | '/aktivasi'
     | '/auth'
+    | '/akun'
     | '/belanja'
+    | '/dashboard'
+    | '/ganti-password'
     | '/kelompok'
     | '/leaderboard'
     | '/penilaian'
@@ -134,7 +165,10 @@ export interface FileRouteTypes {
     | '/'
     | '/aktivasi'
     | '/auth'
+    | '/akun'
     | '/belanja'
+    | '/dashboard'
+    | '/ganti-password'
     | '/kelompok'
     | '/leaderboard'
     | '/penilaian'
@@ -147,7 +181,10 @@ export interface FileRouteTypes {
     | '/_authenticated'
     | '/aktivasi'
     | '/auth'
+    | '/_authenticated/akun'
     | '/_authenticated/belanja'
+    | '/_authenticated/dashboard'
+    | '/_authenticated/ganti-password'
     | '/_authenticated/kelompok'
     | '/_authenticated/leaderboard'
     | '/_authenticated/penilaian'
@@ -193,11 +230,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/akun': {
+      id: '/_authenticated/akun'
+      path: '/akun'
+      fullPath: '/akun'
+      preLoaderRoute: typeof AuthenticatedAkunRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/belanja': {
       id: '/_authenticated/belanja'
       path: '/belanja'
       fullPath: '/belanja'
       preLoaderRoute: typeof AuthenticatedBelanjaRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/dashboard': {
+      id: '/_authenticated/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof AuthenticatedDashboardRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/ganti-password': {
+      id: '/_authenticated/ganti-password'
+      path: '/ganti-password'
+      fullPath: '/ganti-password'
+      preLoaderRoute: typeof AuthenticatedGantiPasswordRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/kelompok': {
@@ -246,7 +304,10 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAkunRoute: typeof AuthenticatedAkunRoute
   AuthenticatedBelanjaRoute: typeof AuthenticatedBelanjaRoute
+  AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+  AuthenticatedGantiPasswordRoute: typeof AuthenticatedGantiPasswordRoute
   AuthenticatedKelompokRoute: typeof AuthenticatedKelompokRoute
   AuthenticatedLeaderboardRoute: typeof AuthenticatedLeaderboardRoute
   AuthenticatedPenilaianRoute: typeof AuthenticatedPenilaianRoute
@@ -256,7 +317,10 @@ interface AuthenticatedRouteRouteChildren {
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAkunRoute: AuthenticatedAkunRoute,
   AuthenticatedBelanjaRoute: AuthenticatedBelanjaRoute,
+  AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+  AuthenticatedGantiPasswordRoute: AuthenticatedGantiPasswordRoute,
   AuthenticatedKelompokRoute: AuthenticatedKelompokRoute,
   AuthenticatedLeaderboardRoute: AuthenticatedLeaderboardRoute,
   AuthenticatedPenilaianRoute: AuthenticatedPenilaianRoute,

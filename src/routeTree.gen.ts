@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AktivasiRouteImport } from './routes/aktivasi'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as AuthenticatedBelanjaRouteImport } from './routes/_authenticated/belanja'
 import { Route as AuthenticatedLeaderboardRouteImport } from './routes/_authenticated/leaderboard'
 import { Route as AuthenticatedPenilaianRouteImport } from './routes/_authenticated/penilaian'
 import { Route as AuthenticatedPenilaianKelompokRouteImport } from './routes/_authenticated/penilaian-kelompok'
@@ -36,6 +37,11 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedBelanjaRoute = AuthenticatedBelanjaRouteImport.update({
+  id: '/belanja',
+  path: '/belanja',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedLeaderboardRoute =
   AuthenticatedLeaderboardRouteImport.update({
     id: '/leaderboard',
@@ -58,6 +64,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/aktivasi': typeof AktivasiRoute
   '/auth': typeof AuthRoute
+  '/belanja': typeof AuthenticatedBelanjaRoute
   '/leaderboard': typeof AuthenticatedLeaderboardRoute
   '/penilaian': typeof AuthenticatedPenilaianRoute
   '/penilaian-kelompok': typeof AuthenticatedPenilaianKelompokRoute
@@ -66,6 +73,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/aktivasi': typeof AktivasiRoute
   '/auth': typeof AuthRoute
+  '/belanja': typeof AuthenticatedBelanjaRoute
   '/leaderboard': typeof AuthenticatedLeaderboardRoute
   '/penilaian': typeof AuthenticatedPenilaianRoute
   '/penilaian-kelompok': typeof AuthenticatedPenilaianKelompokRoute
@@ -76,6 +84,7 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/aktivasi': typeof AktivasiRoute
   '/auth': typeof AuthRoute
+  '/_authenticated/belanja': typeof AuthenticatedBelanjaRoute
   '/_authenticated/leaderboard': typeof AuthenticatedLeaderboardRoute
   '/_authenticated/penilaian': typeof AuthenticatedPenilaianRoute
   '/_authenticated/penilaian-kelompok': typeof AuthenticatedPenilaianKelompokRoute
@@ -86,6 +95,7 @@ export interface FileRouteTypes {
     | '/'
     | '/aktivasi'
     | '/auth'
+    | '/belanja'
     | '/leaderboard'
     | '/penilaian'
     | '/penilaian-kelompok'
@@ -94,6 +104,7 @@ export interface FileRouteTypes {
     | '/'
     | '/aktivasi'
     | '/auth'
+    | '/belanja'
     | '/leaderboard'
     | '/penilaian'
     | '/penilaian-kelompok'
@@ -103,6 +114,7 @@ export interface FileRouteTypes {
     | '/_authenticated'
     | '/aktivasi'
     | '/auth'
+    | '/_authenticated/belanja'
     | '/_authenticated/leaderboard'
     | '/_authenticated/penilaian'
     | '/_authenticated/penilaian-kelompok'
@@ -145,6 +157,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/belanja': {
+      id: '/_authenticated/belanja'
+      path: '/belanja'
+      fullPath: '/belanja'
+      preLoaderRoute: typeof AuthenticatedBelanjaRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/leaderboard': {
       id: '/_authenticated/leaderboard'
       path: '/leaderboard'
@@ -170,12 +189,14 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedBelanjaRoute: typeof AuthenticatedBelanjaRoute
   AuthenticatedLeaderboardRoute: typeof AuthenticatedLeaderboardRoute
   AuthenticatedPenilaianRoute: typeof AuthenticatedPenilaianRoute
   AuthenticatedPenilaianKelompokRoute: typeof AuthenticatedPenilaianKelompokRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedBelanjaRoute: AuthenticatedBelanjaRoute,
   AuthenticatedLeaderboardRoute: AuthenticatedLeaderboardRoute,
   AuthenticatedPenilaianRoute: AuthenticatedPenilaianRoute,
   AuthenticatedPenilaianKelompokRoute: AuthenticatedPenilaianKelompokRoute,

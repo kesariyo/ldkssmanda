@@ -10,9 +10,10 @@ import { Badge } from "@/components/ui/badge";
 import { kelompokQuery, nilaiKelompokQuery, panitiaQuery, pesertaQuery } from "@/lib/queries";
 import { useLookups } from "@/lib/use-lookups";
 import { ASPEK_KELOMPOK, formatNilai, hitungKelompok } from "@/lib/ldks";
+import { pageHead } from "@/lib/head";
 
 export const Route = createFileRoute("/_authenticated/penilaian-kelompok")({
-  head: () => ({ meta: [{ title: "Penilaian Kelompok — LDKS SMANDA" }] }),
+  head: () => pageHead("Penilaian Kelompok", "Input nilai kelompok LDKS di hari ketiga."),
   loader: ({ context }) =>
     Promise.all([
       context.queryClient.ensureQueryData(pesertaQuery),

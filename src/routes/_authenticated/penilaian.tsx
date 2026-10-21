@@ -17,10 +17,11 @@ import {
 } from "@/lib/queries";
 import { useLookups } from "@/lib/use-lookups";
 import { ASPEK_INDIVIDU, HARI, formatNilai, hitungHarian } from "@/lib/ldks";
+import { pageHead } from "@/lib/head";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/penilaian")({
-  head: () => ({ meta: [{ title: "Penilaian Individu — LDKS SMANDA" }] }),
+  head: () => pageHead("Penilaian Individu", "Input nilai harian peserta LDKS per aspek."),
   loader: ({ context }) =>
     Promise.all([
       context.queryClient.ensureQueryData(pesertaQuery),

@@ -1,4 +1,10 @@
-import { getRouteApi, Link, useNavigate, useRouterState } from "@tanstack/react-router";
+import {
+  getRouteApi,
+  Link,
+  useNavigate,
+  useRouterState,
+  type LinkProps,
+} from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { useState, type ReactNode } from "react";
 import {
@@ -23,7 +29,7 @@ import { cn } from "@/lib/utils";
 
 const routeApi = getRouteApi("/_authenticated");
 
-type NavItem = { to: string; label: string; icon: LucideIcon; admin?: boolean };
+type NavItem = { to: LinkProps["to"]; label: string; icon: LucideIcon; admin?: boolean };
 
 const NAV: NavItem[] = [
   { to: "/dashboard", label: "Beranda", icon: Home },

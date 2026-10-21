@@ -29,7 +29,12 @@ import { cn } from "@/lib/utils";
 
 const routeApi = getRouteApi("/_authenticated");
 
-type NavItem = { to: LinkProps["to"]; label: string; icon: LucideIcon; admin?: boolean };
+type NavItem = {
+  to: NonNullable<LinkProps["to"]>;
+  label: string;
+  icon: LucideIcon;
+  admin?: boolean;
+};
 
 const NAV: NavItem[] = [
   { to: "/dashboard", label: "Beranda", icon: Home },

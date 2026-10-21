@@ -24,8 +24,8 @@ describe("nilai individu", () => {
     ];
     const r = hitungIndividu("p1", rows);
     // perilaku avg (8+6)/2 = 7, others 8 → daily (7+8+8+8)/4 = 7.75
-    expect(r.harian[0].aspek.perilaku).toBe(7);
-    expect(r.harian[0].nilai).toBe(7.75);
+    expect(r.harian[0]?.aspek["perilaku"]).toBe(7);
+    expect(r.harian[0]?.nilai).toBe(7.75);
   });
 
   it("cumulative is the sum of daily scores, max 50 with five complete days", () => {

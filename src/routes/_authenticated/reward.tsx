@@ -35,7 +35,7 @@ function RewardPage() {
   const { data: transaksi } = useSuspenseQuery(transaksiQuery);
   const [filter, setFilter] = useState("semua");
   const [q, setQ] = useState("");
-  const [ket, setKet] = useState(KETERANGAN_AKTIF[0]);
+  const [ket, setKet] = useState<string>("Bertanya saat materi");
   const [busy, setBusy] = useState<string | null>(null);
 
   const list = useMemo(

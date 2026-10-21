@@ -185,7 +185,7 @@ function IndividuBoard() {
             <div className="mt-3 grid grid-cols-5 gap-1">
               {r.harian.map((h, i) => (
                 <div key={h.hari} className="rounded-md bg-muted py-1 text-center">
-                  <div className="text-[10px] text-muted-foreground">{HARI[i].short}</div>
+                  <div className="text-[10px] text-muted-foreground">{HARI[i]?.short}</div>
                   <div className={cn("text-sm font-semibold tabular", h.nilai != null && !h.lengkap && "text-warning-foreground")}>
                     {formatNilai(h.nilai, 1)}
                   </div>

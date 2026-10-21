@@ -26,8 +26,18 @@ export const kelompokQuery = queryOptions({
 
 export const saldoQuery = queryOptions({
   queryKey: ["saldo"],
-  queryFn: () =>
-    unwrap(supabase.from("kelompok_saldo").select("id, nama, urutan, saldo_awal, saldo").order("urutan")),
+  queryFn: async () => {
+    const rows = await unwrap(
+      supabase.from("kelompok_saldo").select("id, nama, urutan, saldo_awal, saldo").order("urutan"),
+    );
+    return rows.map((r) => ({
+      id: r.id ?? "",
+      nama: r.nama ?? "",
+      urutan: r.urutan ?? 0,
+      saldo_awal: r.saldo_awal ?? 0,
+      saldo: r.saldo ?? 0,
+    }));
+  },
 });
 
 export const barangQuery = queryOptions({

@@ -133,7 +133,7 @@ function RiwayatPage() {
                     {t.peserta_id && (
                       <span className="font-medium">{pesertaById.get(t.peserta_id)?.nama} · </span>
                     )}
-                    <span className="text-muted-foreground">{t.keterangan ?? "–"}</span>
+                    <span className="text-muted-foreground">{t.keterangan ?? JENIS_TRANSAKSI[t.jenis] ?? "–"}</span>
                   </div>
                   <div className="mt-1 text-xs text-muted-foreground">
                     {format(new Date(t.created_at), "EEEE, d MMM yyyy · HH:mm", { locale: localeId })}

@@ -38,7 +38,7 @@ function useQrDataUrl(text: string) {
 function QrCard({ nama, token }: { nama: string; token: string }) {
   const url = useQrDataUrl(`${QR_PREFIX}${token}`);
   return (
-    <div className="flex flex-col items-center rounded-xl bg-card p-3">
+    <div className="flex flex-col items-center rounded-xl bg-card p-3 text-card-foreground">
       {url ? (
         <img src={url} alt={`QR kelompok ${nama}`} className="aspect-square w-full max-w-56" />
       ) : (

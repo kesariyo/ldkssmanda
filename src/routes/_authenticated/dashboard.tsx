@@ -12,7 +12,7 @@ import {
   transaksiQuery,
 } from "@/lib/queries";
 import { useLookups } from "@/lib/use-lookups";
-import { MAX_KUMULATIF, SALDO_AWAL, formatGC, formatNilai, hitungIndividu, rankBy } from "@/lib/ldks";
+import { JENIS_TRANSAKSI, MAX_KUMULATIF, SALDO_AWAL, formatGC, formatNilai, hitungIndividu, rankBy } from "@/lib/ldks";
 import { pageHead } from "@/lib/head";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
@@ -137,7 +137,7 @@ function Dashboard() {
                 <li key={t.id} className="flex items-center justify-between gap-3 rounded-lg bg-muted px-3 py-2.5 text-sm">
                   <div className="min-w-0">
                     <div className="font-semibold">{kelompokById.get(t.kelompok_id)?.nama}</div>
-                    <div className="truncate text-xs text-muted-foreground">{t.keterangan ?? "–"}</div>
+                    <div className="truncate text-xs text-muted-foreground">{t.keterangan ?? JENIS_TRANSAKSI[t.jenis] ?? "–"}</div>
                   </div>
                   <span className={`shrink-0 font-bold tabular ${t.jumlah > 0 ? "text-success" : "text-destructive"}`}>
                     {t.jumlah > 0 ? "+" : "−"}

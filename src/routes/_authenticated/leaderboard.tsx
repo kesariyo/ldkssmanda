@@ -39,7 +39,14 @@ export const Route = createFileRoute("/_authenticated/leaderboard")({
   component: LeaderboardPage,
 });
 
-function RankBadge({ rank }: { rank: number }) {
+function RankBadge({ rank }: { rank: number | null }) {
+  if (rank == null) {
+    return (
+      <div className="grid size-9 shrink-0 place-items-center rounded-full bg-muted text-sm text-muted-foreground">
+        –
+      </div>
+    );
+  }
   if (rank <= 3) {
     return (
       <div
@@ -133,7 +140,7 @@ function IndividuBoard() {
             {shown.map(({ item: { p, r }, rank }) => (
               <tr key={p.id} className="border-t">
                 <td className="px-3 py-2.5">
-                  <RankBadge rank={rank} />
+                  <RankBadge rank={r.hariDinilai > 0 ? rank : null} />
                 </td>
                 <td className="px-3 py-2.5">
                   <div className="font-semibold">{p.nama}</div>
@@ -170,7 +177,7 @@ function IndividuBoard() {
         {shown.map(({ item: { p, r }, rank }) => (
           <div key={p.id} className="rounded-xl border bg-card p-3.5">
             <div className="flex items-center gap-3">
-              <RankBadge rank={rank} />
+              <RankBadge rank={r.hariDinilai > 0 ? rank : null} />
               <div className="min-w-0 flex-1">
                 <div className="truncate font-semibold">{p.nama}</div>
                 <div className="text-xs text-muted-foreground">

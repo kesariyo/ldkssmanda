@@ -14,9 +14,12 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as AktivasiRouteImport } from './routes/aktivasi'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthenticatedBelanjaRouteImport } from './routes/_authenticated/belanja'
+import { Route as AuthenticatedKelompokRouteImport } from './routes/_authenticated/kelompok'
 import { Route as AuthenticatedLeaderboardRouteImport } from './routes/_authenticated/leaderboard'
 import { Route as AuthenticatedPenilaianRouteImport } from './routes/_authenticated/penilaian'
 import { Route as AuthenticatedPenilaianKelompokRouteImport } from './routes/_authenticated/penilaian-kelompok'
+import { Route as AuthenticatedRewardRouteImport } from './routes/_authenticated/reward'
+import { Route as AuthenticatedRiwayatRouteImport } from './routes/_authenticated/riwayat'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -42,6 +45,11 @@ const AuthenticatedBelanjaRoute = AuthenticatedBelanjaRouteImport.update({
   path: '/belanja',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedKelompokRoute = AuthenticatedKelompokRouteImport.update({
+  id: '/kelompok',
+  path: '/kelompok',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedLeaderboardRoute =
   AuthenticatedLeaderboardRouteImport.update({
     id: '/leaderboard',
@@ -59,24 +67,40 @@ const AuthenticatedPenilaianKelompokRoute =
     path: '/penilaian-kelompok',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedRewardRoute = AuthenticatedRewardRouteImport.update({
+  id: '/reward',
+  path: '/reward',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedRiwayatRoute = AuthenticatedRiwayatRouteImport.update({
+  id: '/riwayat',
+  path: '/riwayat',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/aktivasi': typeof AktivasiRoute
   '/auth': typeof AuthRoute
   '/belanja': typeof AuthenticatedBelanjaRoute
+  '/kelompok': typeof AuthenticatedKelompokRoute
   '/leaderboard': typeof AuthenticatedLeaderboardRoute
   '/penilaian': typeof AuthenticatedPenilaianRoute
   '/penilaian-kelompok': typeof AuthenticatedPenilaianKelompokRoute
+  '/reward': typeof AuthenticatedRewardRoute
+  '/riwayat': typeof AuthenticatedRiwayatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/aktivasi': typeof AktivasiRoute
   '/auth': typeof AuthRoute
   '/belanja': typeof AuthenticatedBelanjaRoute
+  '/kelompok': typeof AuthenticatedKelompokRoute
   '/leaderboard': typeof AuthenticatedLeaderboardRoute
   '/penilaian': typeof AuthenticatedPenilaianRoute
   '/penilaian-kelompok': typeof AuthenticatedPenilaianKelompokRoute
+  '/reward': typeof AuthenticatedRewardRoute
+  '/riwayat': typeof AuthenticatedRiwayatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -85,9 +109,12 @@ export interface FileRoutesById {
   '/aktivasi': typeof AktivasiRoute
   '/auth': typeof AuthRoute
   '/_authenticated/belanja': typeof AuthenticatedBelanjaRoute
+  '/_authenticated/kelompok': typeof AuthenticatedKelompokRoute
   '/_authenticated/leaderboard': typeof AuthenticatedLeaderboardRoute
   '/_authenticated/penilaian': typeof AuthenticatedPenilaianRoute
   '/_authenticated/penilaian-kelompok': typeof AuthenticatedPenilaianKelompokRoute
+  '/_authenticated/reward': typeof AuthenticatedRewardRoute
+  '/_authenticated/riwayat': typeof AuthenticatedRiwayatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -96,18 +123,24 @@ export interface FileRouteTypes {
     | '/aktivasi'
     | '/auth'
     | '/belanja'
+    | '/kelompok'
     | '/leaderboard'
     | '/penilaian'
     | '/penilaian-kelompok'
+    | '/reward'
+    | '/riwayat'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/aktivasi'
     | '/auth'
     | '/belanja'
+    | '/kelompok'
     | '/leaderboard'
     | '/penilaian'
     | '/penilaian-kelompok'
+    | '/reward'
+    | '/riwayat'
   id:
     | '__root__'
     | '/'
@@ -115,9 +148,12 @@ export interface FileRouteTypes {
     | '/aktivasi'
     | '/auth'
     | '/_authenticated/belanja'
+    | '/_authenticated/kelompok'
     | '/_authenticated/leaderboard'
     | '/_authenticated/penilaian'
     | '/_authenticated/penilaian-kelompok'
+    | '/_authenticated/reward'
+    | '/_authenticated/riwayat'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -164,6 +200,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedBelanjaRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/kelompok': {
+      id: '/_authenticated/kelompok'
+      path: '/kelompok'
+      fullPath: '/kelompok'
+      preLoaderRoute: typeof AuthenticatedKelompokRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/leaderboard': {
       id: '/_authenticated/leaderboard'
       path: '/leaderboard'
@@ -185,21 +228,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedPenilaianKelompokRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/reward': {
+      id: '/_authenticated/reward'
+      path: '/reward'
+      fullPath: '/reward'
+      preLoaderRoute: typeof AuthenticatedRewardRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/riwayat': {
+      id: '/_authenticated/riwayat'
+      path: '/riwayat'
+      fullPath: '/riwayat'
+      preLoaderRoute: typeof AuthenticatedRiwayatRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedBelanjaRoute: typeof AuthenticatedBelanjaRoute
+  AuthenticatedKelompokRoute: typeof AuthenticatedKelompokRoute
   AuthenticatedLeaderboardRoute: typeof AuthenticatedLeaderboardRoute
   AuthenticatedPenilaianRoute: typeof AuthenticatedPenilaianRoute
   AuthenticatedPenilaianKelompokRoute: typeof AuthenticatedPenilaianKelompokRoute
+  AuthenticatedRewardRoute: typeof AuthenticatedRewardRoute
+  AuthenticatedRiwayatRoute: typeof AuthenticatedRiwayatRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedBelanjaRoute: AuthenticatedBelanjaRoute,
+  AuthenticatedKelompokRoute: AuthenticatedKelompokRoute,
   AuthenticatedLeaderboardRoute: AuthenticatedLeaderboardRoute,
   AuthenticatedPenilaianRoute: AuthenticatedPenilaianRoute,
   AuthenticatedPenilaianKelompokRoute: AuthenticatedPenilaianKelompokRoute,
+  AuthenticatedRewardRoute: AuthenticatedRewardRoute,
+  AuthenticatedRiwayatRoute: AuthenticatedRiwayatRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =

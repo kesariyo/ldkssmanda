@@ -24,8 +24,17 @@ export const Route = createFileRoute("/_authenticated")({
     }
     return { panitia };
   },
+  pendingComponent: AuthPending,
   component: AuthenticatedLayout,
 });
+
+function AuthPending() {
+  return (
+    <div className="grid min-h-screen place-items-center bg-background">
+      <div className="size-8 animate-spin rounded-full border-4 border-secondary border-t-primary" />
+    </div>
+  );
+}
 
 function AuthenticatedLayout() {
   useLiveUpdates();
